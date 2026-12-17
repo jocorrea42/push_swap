@@ -24,8 +24,8 @@ int	main(int args, char **argv)
 	tmp = NULL;
 	if (!top)
 	{
-		ft_putstr_fd("Error\n", 1);
-		return (-1);
+		ft_putstr_fd("Error\n", 2);
+		return (1);
 	}
 	sort(&top, &tmp);
 	freestack(&top);

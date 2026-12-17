@@ -56,10 +56,14 @@ t_stack	*near_edge(t_stack **a, int chunk, int s_chunk)
 	t_stack	*down;
 	t_stack	*tmp;
 
+	if (!*a || s_chunk <= 0)
+		return (NULL);
 	tmp = *a;
 	while (tmp && tmp->index > (s_chunk * (chunk + 1)))
 		tmp = tmp->next;
 	up = tmp;
+	if (!up)
+		return (near_edge(a, chunk + 1, s_chunk));
 	down = up;
 	while (tmp)
 	{

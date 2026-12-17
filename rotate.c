@@ -26,8 +26,8 @@ void	rotate(t_stack **stack)
 		while (tmp && (tmp)->next)
 			tmp = (tmp)->next;
 		tmp->next = last;
-		tmp->next->pos = tmp->pos + 1;
 	}
+	ft_update_pos(stack);
 }
 
 void	ra(t_stack **stack_a)

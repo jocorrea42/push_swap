@@ -58,9 +58,8 @@ t_stack	*pop(t_stack **top)
 		x = (*top);
 		*top = (*top)->next;
 		x->next = NULL;
+		ft_update_pos(top);
 		return (x);
 	}
-	else
-		return (NULL);
-	ft_update_pos(top);
+	return (NULL);
 }

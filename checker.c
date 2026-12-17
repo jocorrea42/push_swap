@@ -37,6 +37,7 @@ int	main(int args, char **argv)
 	if (args < 2)
 		return (0);
 	b = NULL;
+	line = NULL;
 	a = generate_a(argv);
 	if (a)
 	{
@@ -44,13 +45,20 @@ int	main(int args, char **argv)
 		while (line)
 		{
 			if (process_move(&a, &b, line))
-				return (free_all(&a, &b, &line));
+			{
+				free_all(&a, &b, &line);
+				return (1);
+			}
 			free(line);
 			line = get_next_line(0);
 		}
 		chek_a_b(&a, &b);
 	}
 	else
-		ft_putstr_fd("Error\n", 1);
+	{
+		ft_putstr_fd("Error\n", 2);
+		free_all(&a, &b, &line);
+		return (1);
+	}
 	return (free_all(&a, &b, &line));
 }

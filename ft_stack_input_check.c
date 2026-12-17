@@ -35,7 +35,7 @@ static int	duplicate(char **str)
 			j = i + 1;
 			while (str[j])
 			{
-				if (ft_str_cmp(str[i], str[j]) == 0)
+				if (ft_atol(str[i]) == ft_atol(str[j]))
 					return (1);
 				j++;
 			}
@@ -52,6 +52,8 @@ static int	is_num(char *str)
 	i = 0;
 	if (str[i] == '-' || str[i] == '+')
 		i++;
+	if (!ft_isdigit(str[i]))
+		return (0);
 	while (str[i] && ft_isdigit(str[i]))
 		i++;
 	if (str[i] != '\0')

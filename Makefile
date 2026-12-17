@@ -37,7 +37,7 @@ DEPS= $(OBJS:.o=.d)
 DEPS_BONUS= $(BONUS_OBJS:.o=.d)
 
 # Metodo implicito
-%.o: %.c $(INCLUDE)
+%.o: %.c
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 
 
@@ -63,7 +63,7 @@ re: fclean $(NAME)
 -include $(DEPS_BONUS)
 bonus: $(BONUS_OBJS)
 	@make bonus -C ./libft
-	$(CC) $(CFLAGS) $(INCLUDE) $(BONUS_OBJS) -o checker
+	$(CC) $(CFLAGS) $(INCLUDE) $(BONUS_OBJS) -o checker $(LIBFT)
 	touch bonus
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus

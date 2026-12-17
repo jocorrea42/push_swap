@@ -94,7 +94,7 @@ int	process_move(t_stack **a, t_stack **b, char *line)
 		return (0);
 	}
 	else
-		ft_putstr_fd("Error\n", 1);
+		ft_putstr_fd("Error\n", 2);
 	return (1);
 }
 
